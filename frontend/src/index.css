@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ──────────────────────────────────────────────────── */
+:root {
+  --color-bg: #0f1f14;
+  --color-surface: #162b1c;
+  --color-surface-2: #1e3a26;
+  --color-border: #2d5c3a;
+  --color-text: #e8f5eb;
+  --color-muted: #8ab994;
+  --color-accent: #4da668;
+  --color-gold: #d4a853;
+}
+
+[data-theme="light"] {
+  --color-bg: #f5f8f3;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8f0e3;
+  --color-border: #c5d9cc;
+  --color-text: #0f3320;
+  --color-muted: #4a6e54;
+  --color-accent: #2d8a4e;
+  --color-gold: #b07a28;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2d5c3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4da668; }
+
+/* ─── Leaflet map overrides ────────────────────────────────── */
+.leaflet-container {
+  border-radius: 12px;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  background: #162b1c;
+  color: #e8f5eb;
+  border: 1px solid #2d5c3a;
+  border-radius: 8px;
+}
+.leaflet-popup-tip { background: #162b1c; }
+
+/* ─── Glass card utility ────────────────────────────────────── */
+.glass-card {
+  background: rgba(22, 43, 28, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(45, 92, 58, 0.5);
+  border-radius: 16px;
+}
+
+.glass-card-light {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 217, 204, 0.6);
+  border-radius: 16px;
+}
+
+/* ─── Button utilities ──────────────────────────────────────── */
+.btn-primary {
+  @apply bg-forest-500 hover:bg-forest-400 text-white font-semibold px-6 py-3 rounded-xl
+         transition-all duration-200 shadow-lg hover:shadow-forest-500/30 hover:-translate-y-0.5
+         active:translate-y-0 active:shadow-none;
+}
+
+.btn-secondary {
+  @apply border border-forest-500/50 text-forest-300 hover:bg-forest-500/20 font-medium
+         px-6 py-3 rounded-xl transition-all duration-200;
+}
+
+.btn-danger {
+  @apply bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300
+         font-medium px-4 py-2 rounded-lg transition-all duration-200;
+}
+
+.btn-gold {
+  @apply bg-earth-500 hover:bg-earth-400 text-white font-semibold px-6 py-3 rounded-xl
+         transition-all duration-200 shadow-lg hover:shadow-earth-500/30 hover:-translate-y-0.5;
+}
+
+/* ─── Metric card ───────────────────────────────────────────── */
+.metric-card {
+  @apply glass-card p-5 flex flex-col gap-2 transition-all duration-200
+         hover:border-forest-400/60 hover:-translate-y-0.5;
+}
+
+/* ─── Gantt category colours ────────────────────────────────── */
+.gantt-soil    { fill: #b45309; }
+.gantt-crop    { fill: #15803d; }
+.gantt-water   { fill: #0369a1; }
+.gantt-pest    { fill: #b91c1c; }
+.gantt-market  { fill: #7c3aed; }
+.gantt-input   { fill: #a16207; }
+.gantt-harvest { fill: #0f766e; }
+
+/* ─── Progress ring animation ───────────────────────────────── */
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ─── Adaptation log timeline line ──────────────────────────── */
+.timeline-line {
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #2d8a4e, #0f3320);
+}
+
+/* ─── Responsive table ──────────────────────────────────────── */
+.responsive-table { overflow-x: auto; }
+
+/* ─── Chart tooltip ─────────────────────────────────────────── */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+.custom-tooltip {
+  background: rgba(22, 43, 28, 0.96);
+  border: 1px solid #2d5c3a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #e8f5eb;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ─── Loading animation ─────────────────────────────────────── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 3s linear infinite; }
+
+/* ─── Shimmer skeleton ──────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #162b1c 25%, #1e3a26 50%, #162b1c 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.8s infinite;
+  border-radius: 8px;
+}
+
+/* ─── Glow effects ──────────────────────────────────────────── */
+.glow-green {
+  box-shadow: 0 0 20px rgba(45, 138, 78, 0.25), 0 0 40px rgba(45, 138, 78, 0.1);
+}
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 168, 83, 0.25), 0 0 40px rgba(212, 168, 83, 0.1);
+}
+
+/* ─── Hero background SVG-like pattern ──────────────────────── */
+.hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234da668' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ─── Tag badges ────────────────────────────────────────────── */
+.badge {
+  @apply text-xs font-medium px-2.5 py-1 rounded-full;
+}
+.badge-soil    { @apply bg-amber-900/40 text-amber-300 border border-amber-700/40; }
+.badge-crop    { @apply bg-green-900/40 text-green-300 border border-green-700/40; }
+.badge-water   { @apply bg-sky-900/40 text-sky-300 border border-sky-700/40; }
+.badge-pest    { @apply bg-red-900/40 text-red-300 border border-red-700/40; }
+.badge-market  { @apply bg-violet-900/40 text-violet-300 border border-violet-700/40; }
+.badge-input   { @apply bg-yellow-900/40 text-yellow-300 border border-yellow-700/40; }
+.badge-harvest { @apply bg-teal-900/40 text-teal-300 border border-teal-700/40; }
